@@ -1,0 +1,60 @@
+/* Mobile corrections for table label and language selector. */
+.cf-header-row, .cf-header-right { min-width: 0; }
+.cf-header-right { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: nowrap; }
+.cf-header .cf-lang, .cf-hero-lang .cf-lang {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--d-line);
+  border-radius: 999px;
+  background: var(--d-surface);
+  width: auto;
+  max-width: 100%;
+}
+.cf-header .cf-lang button, .cf-hero-lang .cf-lang button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: auto !important;
+  min-width: 44px !important;
+  max-width: none;
+  min-height: 40px !important;
+  height: 40px !important;
+  padding: 0 10px !important;
+  border: 0 !important;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--d-text);
+  font: 600 0.82rem/1 var(--d-font-body);
+  white-space: nowrap;
+}
+.cf-header .cf-lang button[aria-pressed=true], .cf-hero-lang .cf-lang button[aria-pressed=true] {
+  background: var(--d-accent);
+  color: var(--d-on-accent);
+}
+.cf-table-pill { flex: 0 0 auto; white-space: nowrap; }
+.cf-chips { width: calc(100% + 28px); max-width: calc(100vw - 0px); min-width: 0; }
+@media (max-width: 480px) {
+  .cf-header-row { gap: 8px; min-height: 64px; }
+  .cf-brand { min-width: 0; flex: 1 1 auto; gap: 7px; font-size: .9rem; }
+  .cf-brand > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cf-logo { width: 34px; height: 34px; flex: 0 0 34px; }
+  .cf-header-right { flex: 0 0 auto; gap: 6px; }
+  .cf-header .cf-lang, .cf-hero-lang .cf-lang { gap: 6px; padding: 3px; }
+  .cf-header .cf-lang button, .cf-hero-lang .cf-lang button {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    height: 44px !important;
+    padding: 0 7px !important;
+    font-size: .76rem;
+  }
+  .cf-table-pill { padding: 7px 10px; font-size: .78rem; }
+  .cf-chips { margin-left: -14px; margin-right: -14px; padding-left: 14px; padding-right: 14px; width: calc(100% + 28px); }
+}
+@media (max-width: 360px) {
+  .cf-brand { font-size: .82rem; }
+  .cf-header .cf-lang button, .cf-hero-lang .cf-lang button { min-width: 44px !important; padding-inline: 5px !important; }
+}

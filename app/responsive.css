@@ -1,0 +1,61 @@
+/* Responsive refinements for the customer menu and admin workspace. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { width: 100%; max-width: 100%; }
+body { overflow-x: clip; }
+img, video, canvas, svg { max-width: 100%; }
+button, input, select, textarea { max-width: 100%; }
+.ad-content { width: 100%; min-width: 0; }
+.ad-side { height: 100dvh; max-width: calc(100vw - 32px); overflow-y: auto; overscroll-behavior: contain; }
+.ad-nav { min-height: 0; overflow-y: auto; }
+.ad-user > span { overflow-wrap: anywhere; }
+.ad-panel, .ad-stat, .ad-col, .ad-order { min-width: 0; }
+.ad-table-wrap { width: 100%; max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; }
+.ad-table { width: 100%; }
+.ad-item-name { min-width: 0; }
+.ad-item-name > div { min-width: 0; }
+.ad-item-name strong, .ad-item-name small { overflow-wrap: anywhere; }
+.ad-order li { min-width: 0; }
+.ad-order li > span { min-width: 0; overflow-wrap: anywhere; }
+.ad-order-btns { flex-wrap: wrap; }
+.ad-order-btns .cf-btn { min-width: 0; }
+.ad-img-pick { min-width: 0; flex-wrap: wrap; }
+.ad-grid2 > * { min-width: 0; }
+.cf-detail-title, .cf-detail-actions { flex-wrap: wrap; }
+.cf-meta { grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); }
+.cf-line-main, .cf-line-row { min-width: 0; }
+.cf-line-row { flex-wrap: wrap; }
+.cf-modal { width: min(100%, 520px); max-height: min(92dvh, 900px); overflow-y: auto; overscroll-behavior: contain; }
+.cf-modal-wide { width: min(100%, 680px); }
+@media (min-width: 701px) and (max-width: 1023px) {
+  .ad-board { grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; }
+  .ad-content { padding: 24px 22px 40px; }
+}
+@media (max-width: 700px) {
+  .ad-content { padding: 18px 14px calc(32px + env(safe-area-inset-bottom)); }
+  .ad-head { align-items: stretch; }
+  .ad-head > :last-child { max-width: 100%; }
+  .ad-actions { width: 100%; }
+  .ad-actions > * { flex: 1 1 auto; }
+  .ad-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ad-panel { padding: 14px; }
+  .ad-toolbar { align-items: stretch; }
+  .ad-toolbar > * { min-width: 0; }
+  .ad-board { grid-template-columns: minmax(0, 1fr); }
+  .ad-order-btns .cf-btn { flex: 1 1 120px; }
+  .cf-wrap { padding-left: 14px; padding-right: 14px; }
+  .cf-chips { margin-left: -14px; margin-right: -14px; padding-left: 14px; padding-right: 14px; }
+  .cf-detail-body { padding: 16px; }
+  .cf-steps li { font-size: .64rem; }
+}
+@media (max-width: 380px) {
+  .ad-stats { gap: 8px; }
+  .ad-stat { padding: 13px 12px; }
+  .ad-stat strong { font-size: 1.25rem; overflow-wrap: anywhere; }
+  .cf-grid { gap: 9px; }
+  .cf-item-body { padding: 10px 9px 12px; }
+  .cf-item-body h3 { font-size: .9rem; overflow-wrap: anywhere; }
+  .cf-item-foot { gap: 5px; }
+  .cf-price { font-size: .92rem; }
+  .cf-add { width: 40px; height: 40px; }
+  .cf-qty button { width: 34px; height: 34px; }
+}

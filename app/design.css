@@ -1,0 +1,529 @@
+/* Warm and crafted: A neighborhood place: cream paper, a warm serif, earthy accents, handwritten notes, a real menu.
+   Made for this app by KOOMPI Cloud (design_app, seed 1143762328). Colors: --d-* only.
+   Keep to this look in every change:
+   - Cream screens, rounded cards with soft shadows, the warm serif for screen titles.
+   - The earthy accent for the main button and small details; prices and times easy to find.
+   - The top bar and the tab bar (a side bar too, in a tool used at a desk) are a deep ink panel with light text; the current tab is filled with the accent.
+   - The welcome page is two halves: one painted with the feature fill (the name or one word huge, or a picture), the other with the headline, a line, the sign-in button and three facts. Pages strangers see are pages in the look (d-public), not screens in the shell.
+   - Signed-in screens: the shell, lists, sheets and forms below, one d-spot feature block at the top of the first one; no hero or marketing sections there.
+   - Pictures: warm natural-light food and interior photography, rustic textures, wood and ceramics, overhead and 45-degree shots.
+   - Icons: SVG from /icons.svg by name (<svg class="d-icon" aria-hidden="true"><use href="/icons.svg#clock"/></svg>; add_icons adds more), never emoji or text symbols. Everyday icons (cup, clock, pin, phone, leaf) beside facts and in tags, on a soft circle; never a grid of feature icons.
+   - Type: headings keep this file's letter-spacing (var(--d-heading-tracking)) and line-height, never tighter: the letters run together. A heading or a quote with Khmer text has lang="km" on it (<h1 lang="km">; on <html> alone nothing changes): it gets taller lines.
+   - Never: cold grays, neon colors, tech-style icons, stock smiling people. */
+
+:root {
+  --d-mode: light;
+  color-scheme: light;
+  --d-bg: #faf0e1; --d-surface: #fef9f1; --d-surface-2: #f0e0ce; --d-text: #342117; --d-muted: #715f53; --d-line: #d7ccbf;
+  --d-accent: #1a8070; --d-on-accent: #f8fdfc; --d-accent-ink: #177061; --d-accent-2: #80cae1; --d-on-accent-2: #071512; --d-accent-2-ink: #1a6b7f;
+  --d-soft: #c2f6e9; --d-on-soft: #03362e;
+  --d-nav: #031d19; --d-nav-text: #f0f7f5; --d-nav-muted: #a4b5b1; --d-nav-on: #1a8070; --d-on-nav-on: #f8fdfc;
+  --d-spot: linear-gradient(135deg, #1a8070, #187b93); --d-on-spot: #f8fdfc; --d-spot-ink: #1a8070;
+  --d-font-display: 'Gloock', 'Kantumruy Pro', serif;
+  --d-font-body: 'Figtree', 'Kantumruy Pro', sans-serif;
+  --d-font-extra: 'Kalam', cursive;
+  --d-radius: 14px;
+  --d-radius-lg: 24px;
+  --d-border: 1px solid var(--d-line);
+  --d-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.07);
+  --d-heading-weight: 400;
+  --d-heading-tracking: -0.01em;
+  --d-heading-leading: 1.04;
+  --d-display-size: clamp(2.9rem, 7.5vw, 6.5rem);
+  --d-icon-stroke: 1.75;
+  --d-icon-cap: round;
+  --d-icon-join: round;
+
+  /* shadcn/ui and Tailwind themes follow the design */
+  --background: var(--d-bg); --foreground: var(--d-text);
+  --card: var(--d-surface); --card-foreground: var(--d-text);
+  --popover: var(--d-surface); --popover-foreground: var(--d-text);
+  --primary: var(--d-accent); --primary-foreground: var(--d-on-accent);
+  --secondary: var(--d-surface-2); --secondary-foreground: var(--d-text);
+  --muted: var(--d-surface-2); --muted-foreground: var(--d-muted);
+  --accent: var(--d-surface-2); --accent-foreground: var(--d-text);
+  --border: var(--d-line); --input: var(--d-line); --ring: var(--d-accent);
+  --radius: 14px;
+}
+:root.dark {
+  --d-mode: dark;
+  color-scheme: dark;
+  --d-bg: #1d140f; --d-surface: #271d17; --d-surface-2: #33251e; --d-text: #f0eae0; --d-muted: #b3a99e; --d-line: #40352e;
+  --d-accent: #20c5ac; --d-on-accent: #071512; --d-accent-ink: #20c5ac; --d-accent-2: #1c5e70; --d-on-accent-2: #f8fdfc; --d-accent-2-ink: #5b9aac;
+  --d-soft: #053029; --d-on-soft: #bdf6e9;
+  --d-nav: #030e0b; --d-nav-text: #f0f7f5; --d-nav-muted: #a4b5b1; --d-nav-on: #20c5ac; --d-on-nav-on: #071512;
+  --d-spot: linear-gradient(135deg, #20c5ac, #1dbde3); --d-on-spot: #071512; --d-spot-ink: #20c5ac;
+}
+
+@layer base {
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--d-bg);
+  color: var(--d-text);
+  font-family: var(--d-font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4, .d-display, .d-title {
+  font-family: var(--d-font-display);
+  font-weight: var(--d-heading-weight);
+  letter-spacing: var(--d-heading-tracking);
+  line-height: var(--d-heading-leading);
+  text-wrap: balance;
+  margin: 0;
+}
+h1, .d-title { font-size: var(--d-title-size); line-height: 1.15; }
+h2 { font-size: 1.1875rem; line-height: 1.3; }
+h3 { font-size: 1.0625rem; line-height: 1.35; letter-spacing: 0; }
+.d-display { font-size: clamp(2rem, 1.5rem + 2.5vw, 2.75rem); line-height: 1.05; }
+/* Khmer stacks vowels and subscripts above and below the line: a heading that says lang="km" itself gets taller
+   lines and no tracking, and a word longer than a phone's line breaks. At the weight of the look's own rule above,
+   so a page's rule and a look's class still win; one that uses the variable gets 0 from it. */
+:is(h1, h2, h3, h4):where([lang]:lang(km)), :is(.d-display, .d-title):where([lang]:lang(km)) { line-height: 1.7; letter-spacing: 0; --d-heading-tracking: 0; overflow-wrap: break-word; }
+p { margin: 0; text-wrap: pretty; }
+a { color: var(--d-accent-ink); text-underline-offset: 0.2em; }
+img { max-width: 100%; display: block; }
+::selection { background: var(--d-accent); color: var(--d-on-accent); }
+:focus-visible { outline: 2px solid var(--d-accent-ink); outline-offset: 3px; }
+}
+
+.d-container { max-width: 1200px; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 3rem); }
+.d-section { padding-block: clamp(4rem, 10vw, 8rem); }
+.d-eyebrow { font-family: var(--d-font-display); font-style: italic; font-size: 1.05rem; color: var(--d-accent-ink); }
+.d-lead { font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.5; color: var(--d-muted); max-width: 38ch; }
+.d-muted { color: var(--d-muted); }
+.d-surface { background: var(--d-surface); }
+.d-band { background: var(--d-surface-2); }
+.d-card { background: var(--d-surface); border: var(--d-border); border-radius: var(--d-radius-lg); box-shadow: var(--d-shadow); padding: clamp(1.25rem, 3vw, 2rem); }
+.d-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 48px; padding: 0 1.4rem; border-radius: var(--d-radius); font: 600 1rem/1 var(--d-font-body); text-decoration: none; cursor: pointer; border: var(--d-border); box-shadow: none; transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease; }
+@media (hover: hover) { .d-btn:hover { transform: translateY(-1px); } }
+.d-btn:active { transform: scale(0.97); }
+.d-btn:disabled, .d-btn[aria-disabled="true"] { opacity: 0.6; cursor: default; pointer-events: none; }
+/* Two classes: a page's own link colors (.hero a) don't turn a button's text into its fill. */
+.d-btn.d-btn-primary { background: var(--d-accent); color: var(--d-on-accent);  }
+.d-btn.d-btn-secondary { background: transparent; color: var(--d-text);  }
+.d-img { border-radius: var(--d-radius-lg); overflow: hidden; }
+.d-img img { width: 100%; height: 100%; object-fit: cover; }
+/* Photos from different places sit together in this look's tone (drawings in scenes.svg are not touched); a rule of the page's own wins. */
+:where(.d-img img:not([src$=".svg"])) { filter: sepia(0.08) saturate(1.06); }
+.d-theme-toggle { min-height: 40px; padding: 0 0.9rem; font-size: 0.85rem; }
+/* Icons from icons.svg (<svg class="d-icon"><use href="/icons.svg#name"/></svg>), in this look's stroke; lucide-react's too. */
+.d-icon { width: 1.25em; height: 1.25em; flex: none; display: inline-block; vertical-align: -0.22em; }
+svg.lucide { stroke-width: var(--d-icon-stroke); stroke-linecap: var(--d-icon-cap); stroke-linejoin: var(--d-icon-join); }
+.d-icon-chip { display: inline-grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--d-surface-2); color: var(--d-accent-ink); }
+.d-icon-chip > .d-icon { width: 1.375rem; height: 1.375rem; }
+.d-band .d-icon-chip { background: var(--d-surface); }
+.d-band .d-card .d-icon-chip { background: var(--d-surface-2); }
+/* The light/dark button shows the mode it switches to: one icon. By class, and by order for two icons
+   without them (lucide-react's <Moon /><Sun />: both showed, stacked, on a salon's app bar). */
+.d-theme-toggle .d-theme-sun, .d-theme-toggle > svg + svg { display: none; }
+:root.dark .d-theme-toggle .d-theme-sun, :root.dark .d-theme-toggle > svg + svg { display: inline-block; }
+:root.dark .d-theme-toggle .d-theme-moon, :root.dark .d-theme-toggle:has(> svg + svg) > svg:first-child { display: none; }
+.d-btn.d-theme-toggle { min-width: 44px; min-height: 44px; padding: 0 0.75rem; }
+.d-reveal { animation: d-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes d-rise { from { opacity: 0; transform: translateY(14px); } }
+/* One thing further down settles into place as it scrolls into view. It moves and never fades, so it is always there
+   to read: in a browser without scroll timelines, in print, and in a screenshot of the whole page. */
+@keyframes d-settle { from { transform: translateY(1.75rem) scale(0.97); } }
+@supports (animation-timeline: view()) {
+  .d-reveal-scroll { animation: d-settle linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Parts: design_app's components, in this look */
+.d-grid { display: grid; gap: clamp(1rem, 2.5vw, 1.75rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--d-min, 15rem)), 1fr)); }
+.d-split { display: grid; gap: clamp(2rem, 6vw, 5rem); align-items: center; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+/* A headline beside a picture is sized to its column: the look's poster sizes ran into the picture. */
+.d-split > * { min-width: 0; container-type: inline-size; }
+.d-split :is(h1, .d-display) { font-size: min(var(--d-display-size), 12.5cqi); }
+a.d-card, .d-card.d-hover { display: block; color: inherit; text-decoration: none; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease; }
+/* Lifts only where a pointer hovers: on a phone the lift stayed after a tap. */
+@media (hover: hover) { a.d-card:hover, .d-card.d-hover:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgb(0 0 0 / 0.05), 0 18px 40px rgb(0 0 0 / 0.11); } }
+.d-feature { display: grid; gap: 0.75rem; align-content: start; }
+.d-feature h3 { font-size: clamp(1.15rem, 1.6vw, 1.35rem); }
+.d-feature p { color: var(--d-muted); }
+.d-info { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+.d-info > li { display: grid; grid-template-columns: auto 1fr; column-gap: 0.85rem; align-items: center; }
+.d-info > li > .d-icon, .d-info > li > .d-icon-chip { grid-row: span 2; }
+.d-info > li > .d-icon { width: 1.375rem; height: 1.375rem; color: var(--d-accent-ink); }
+.d-info-label { font-size: 0.82rem; color: var(--d-muted); }
+.d-info-value { font-weight: 600; }
+.d-info a { color: inherit; }
+.d-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.d-tag { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.65rem; border-radius: 999px; border: 1px solid var(--d-line); background: var(--d-surface-2); color: var(--d-text); font: 600 0.78rem/1.2 var(--d-font-body); white-space: nowrap; }
+.d-tag.is-accent { background: var(--d-accent); color: var(--d-on-accent); border-color: transparent; }
+.d-tag > .d-icon { width: 0.95rem; height: 0.95rem; }
+.d-facts { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
+.d-fact-value { font-family: var(--d-font-display); font-weight: var(--d-heading-weight); letter-spacing: var(--d-heading-tracking); font-size: clamp(2.4rem, 5vw, 3.75rem); line-height: 1; }
+.d-fact-value:where([lang]:lang(km)) { letter-spacing: 0; }
+.d-fact-value[data-count] { font-variant-numeric: tabular-nums; }
+.d-fact-label { margin-top: 0.5rem; color: var(--d-muted); }
+.d-quote { margin: 0; display: grid; gap: 1.25rem; align-content: start; }
+.d-quote > .d-icon { width: 2rem; height: 2rem; color: var(--d-accent-ink); }
+.d-quote blockquote { margin: 0; font-family: var(--d-font-display); font-size: clamp(1.3rem, 2.4vw, 1.9rem); line-height: 1.3; letter-spacing: var(--d-heading-tracking); }
+.d-quote blockquote:where([lang]:lang(km)) { line-height: 1.7; letter-spacing: 0; }
+.d-quote figcaption { display: flex; align-items: center; gap: 0.75rem; color: var(--d-muted); font-size: 0.95rem; }
+.d-quote figcaption img { width: 2.75rem; height: 2.75rem; border-radius: 50%; object-fit: cover; }
+.d-quote figcaption b { display: block; color: var(--d-text); }
+.d-steps { list-style: none; margin: 0; padding: 0; counter-reset: d-step; display: grid; gap: clamp(1.25rem, 3vw, 2rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.d-steps > li { counter-increment: d-step; display: grid; gap: 0.5rem; align-content: start; }
+.d-steps > li::before { content: counter(d-step, decimal-leading-zero); font-family: var(--d-font-display); font-size: 1.1rem; color: var(--d-accent-ink); padding-bottom: 0.6rem; margin-bottom: 0.35rem; border-bottom: 1px solid var(--d-line); }
+.d-steps h3 { font-size: 1.2rem; }
+.d-steps p { color: var(--d-muted); }
+.d-faq { border-top: 1px solid var(--d-line); max-width: 52rem; }
+.d-faq details { border-bottom: 1px solid var(--d-line); }
+.d-faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px; padding: 1rem 0; font-weight: 600; font-size: 1.1rem; }
+.d-faq summary::-webkit-details-marker { display: none; }
+.d-faq summary::after { content: ''; flex: none; width: 0.55rem; height: 0.55rem; margin-right: 0.35rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform 0.2s ease; }
+.d-faq details[open] summary::after { transform: rotate(-135deg); }
+.d-faq details > :not(summary) { margin: 0 0 1.15rem; color: var(--d-muted); max-width: 65ch; }
+.d-cta { background: var(--d-accent); color: var(--d-on-accent); border-radius: var(--d-radius-lg); padding: clamp(2rem, 6vw, 4rem); display: grid; gap: 1.25rem; justify-items: start; }
+.d-cta :is(h2, h3, p, .d-eyebrow, .d-lead, .d-muted, .d-open > *) { color: inherit; }
+.d-cta .d-btn.d-btn-primary { background: var(--d-on-accent); color: var(--d-accent); }
+.d-cta .d-btn.d-btn-secondary { color: var(--d-on-accent); border-color: currentColor; }
+.d-link { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; font-weight: 600; color: var(--d-accent-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+.d-link:hover { text-decoration-thickness: 2px; }
+.d-link > .d-icon { transition: transform 0.2s ease; }
+@media (hover: hover) { .d-link:hover > .d-icon { transform: translateX(3px); } }
+.d-media { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.d-media > .d-img { border-radius: 0; aspect-ratio: 4 / 3; }
+.d-media-body { padding: clamp(1.1rem, 2.5vw, 1.5rem); display: grid; gap: 0.5rem; align-content: start; }
+.d-media-body p { color: var(--d-muted); }
+.d-menu small { display: block; margin-top: 0.15rem; color: var(--d-muted); font-size: 0.9rem; font-weight: 400; }
+/* The action in reach on a phone: 1 to 3 links at the bottom of the screen, the first the visitor's one action. */
+.d-callbar { position: fixed; inset: auto 0 0 0; z-index: 40; display: flex; background: var(--d-surface); box-shadow: 0 -1px 0 var(--d-line); padding-bottom: env(safe-area-inset-bottom); }
+.d-callbar > a { box-sizing: border-box; flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 56px; padding: 0.25rem 0.5rem; font: 600 0.95rem/1.3 var(--d-font-body); color: var(--d-text); text-align: center; text-decoration: none; }
+.d-callbar > a + a { border-left: 1px solid var(--d-line); }
+.d-callbar > a:first-child { flex-grow: 1.6; background: var(--d-accent); color: var(--d-on-accent); }
+.d-callbar > a:focus-visible { outline-offset: -4px; outline-color: currentColor; }
+body:has(.d-callbar) { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+@media (min-width: 768px) { .d-callbar { display: none; } body:has(.d-callbar) { padding-bottom: 0; } }
+/* Opening hours: design-theme.js says which day it is in Cambodia and whether it is open (two attributes on <html>);
+   today's row and one of d-open's two lines show by these rules, so no text on the page is changed. */
+.d-hours { list-style: none; margin: 0; padding: 0; max-width: 26rem; font-variant-numeric: tabular-nums; }
+.d-hours > li { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; padding: 0.6rem 0; border-bottom: 1px solid var(--d-line); }
+.d-hours > li > :last-child { white-space: nowrap; }
+:root[data-d-day="1"] .d-hours > [data-day~="1"], :root[data-d-day="2"] .d-hours > [data-day~="2"], :root[data-d-day="3"] .d-hours > [data-day~="3"], :root[data-d-day="4"] .d-hours > [data-day~="4"], :root[data-d-day="5"] .d-hours > [data-day~="5"], :root[data-d-day="6"] .d-hours > [data-day~="6"], :root[data-d-day="7"] .d-hours > [data-day~="7"] { font-weight: 700; color: var(--d-accent-ink); }
+.d-open > * { display: none; align-items: center; gap: 0.45rem; font-weight: 600; }
+.d-open > *::before { content: ''; flex: none; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: currentColor; }
+.d-open-yes { color: var(--d-accent-ink); }
+.d-open-no { color: var(--d-muted); }
+:root[data-d-open="yes"] .d-open-yes, :root[data-d-open="no"] .d-open-no { display: inline-flex; }
+/* Short facts side by side, a line between them (the first of each row has none: it is clipped), and a list whose
+   facts stand in columns: what "A · B · C" on one grey line becomes. */
+.d-points { list-style: none; margin: 0 0 0 -1.25rem; padding: 0; display: flex; flex-wrap: wrap; row-gap: 0.75rem; overflow: hidden; }
+.d-points > li { margin-left: -1px; padding: 0 1.25rem; border-left: 1px solid var(--d-line); color: var(--d-muted); font-size: 0.92rem; line-height: 1.35; }
+.d-points > li > :is(b, strong) { display: block; color: var(--d-text); font-size: 1.05rem; }
+.d-cta .d-points > li { color: inherit; border-color: currentColor; }
+.d-cta .d-points > li > :is(b, strong) { color: inherit; }
+.d-index { list-style: none; margin: 0; padding: 0; display: table; width: 100%; border-collapse: collapse; }
+.d-index > li { display: table-row; }
+.d-index > li > * { display: table-cell; padding: 1.1rem 0 1.1rem 2rem; border-top: 1px solid var(--d-line); vertical-align: baseline; white-space: nowrap; color: var(--d-muted); font-variant-numeric: tabular-nums; }
+.d-index > li > :first-child { width: 100%; padding-left: 0; white-space: normal; color: var(--d-text); }
+.d-index > li > :last-child:not(:first-child) { text-align: right; }
+.d-index :is(h3, h4) { font-size: clamp(1.15rem, 1.8vw, 1.5rem); }
+.d-index a { color: inherit; }
+@media (max-width: 640px) {
+  .d-index { display: block; }
+  .d-index > li { display: flex; flex-wrap: wrap; gap: 0.15rem 1rem; padding: 0.9rem 0; border-top: 1px solid var(--d-line); }
+  .d-index > li > * { display: block; padding: 0; border: 0; white-space: normal; }
+  .d-index > li > :first-child { flex: 0 0 100%; }
+}
+/* A row to swipe (rooms, dishes, products): the next one shows at the edge. It scrolls in its own box, never the page. */
+.d-strip { display: flex; gap: clamp(0.75rem, 2vw, 1.25rem); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding-bottom: 0.75rem; scrollbar-width: thin; }
+.d-strip > * { flex: 0 0 min(78%, 20rem); min-width: 0; scroll-snap-align: start; }
+
+/* Warm and crafted: its own details */
+.d-note { font-family: var(--d-font-extra, cursive); font-size: 1.5rem; color: var(--d-accent-ink); transform: rotate(-2deg); display: inline-block; }
+.d-menu { list-style: none; padding: 0; margin: 0; }
+.d-menu li { display: flex; align-items: baseline; gap: 0.6rem; padding: 0.55rem 0; }
+.d-menu li::after { content: ''; order: 1; flex: 1; border-bottom: 2px dotted var(--d-line); transform: translateY(-0.3rem); }
+.d-menu li > :last-child { order: 2; font-weight: 600; }
+.d-soft { background: var(--d-soft); color: var(--d-on-soft); }
+/* An app: its shell, lists, forms and sheets (design_app for an app) */
+:root {
+  --d-divider: 1px solid var(--d-line);
+  --d-lift: var(--d-shadow);
+  --d-tabbar-h: 60px;
+  --d-pill: max(2px, calc(var(--d-radius) * 1.5));
+  --d-title-size: clamp(1.625rem, 1.3rem + 1.6vw, 2.25rem);
+  --text-title: var(--d-title-size);
+  --d-ok: color-mix(in srgb, #15803d 80%, var(--d-text));
+  --d-warn: color-mix(in srgb, #b45309 80%, var(--d-text));
+  --d-bad: color-mix(in srgb, #dc2626 82%, var(--d-text));
+}
+body { background-image: radial-gradient(90rem 34rem at 100% -8rem, var(--d-soft), transparent 70%); background-repeat: no-repeat; }
+.d-app { min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+.d-app > *, .d-screen > * { min-width: 0; }
+.d-appbar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 0.5rem; min-height: 56px; padding: env(safe-area-inset-top) max(0.75rem, env(safe-area-inset-right)) 0 max(1rem, env(safe-area-inset-left)); background: var(--d-nav); color: var(--d-nav-text); border-bottom: 0px solid transparent; }
+.d-appbar .d-icon-btn { color: inherit; }
+.d-appbar .d-icon-btn:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+.d-appbar-title { margin: 0 auto 0 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--d-heading-weight) 1.125rem/1.2 var(--d-font-display); letter-spacing: var(--d-heading-tracking); }
+.d-screen { box-sizing: border-box; width: 100%; max-width: 760px; margin-inline: auto; display: grid; gap: 1rem; align-content: start; padding: 1rem max(1rem, env(safe-area-inset-right)) calc(var(--d-tabbar-h) + 1.5rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); }
+.d-tabbar { position: fixed; inset: auto 0 0 0; z-index: 30; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); gap: 4px; background: var(--d-nav); border-top: 0px solid transparent; }
+.d-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem; min-height: calc(var(--d-tabbar-h) - 12px); padding: 0 0.25rem; border-radius: var(--d-pill); color: var(--d-nav-muted); font: 600 0.72rem/1.1 var(--d-font-body); text-decoration: none; background: none; border: 0; cursor: pointer; }
+.d-tab svg { width: 22px; height: 22px; }
+.d-tab:hover { color: var(--d-nav-text); }
+.d-tab[aria-current="page"], .d-tab.is-active { background: var(--d-nav-on); color: var(--d-on-nav-on);  }
+.d-brand { display: none; }
+.d-only-wide { display: none !important; }
+@media (min-width: 900px) {
+  /* Wide, by default: one bar across the top with the name and the tabs in a row, the screen's title and action under
+     it. Tabs down a side bar made every app a dashboard, a habit tracker as much as a stock tool (2026-12-10);
+     div.d-app.d-app-side keeps the side bar for a tool used at a desk. */
+  .d-brand { display: flex; align-items: center; gap: 0.6rem; color: var(--d-nav-text); font: var(--d-heading-weight) 1.375rem/1.15 var(--d-font-display); letter-spacing: var(--d-heading-tracking); }
+  .d-app:where(:not(.d-app-side):has(> .d-tabbar)) { grid-template-rows: auto auto 1fr; }
+  :where(.d-app:not(.d-app-side):has(> .d-tabbar)) > .d-tabbar { position: sticky; top: 0; grid-row: 1; display: flex; flex-direction: row; justify-content: flex-start; align-items: center; gap: 0.25rem; min-height: 64px; padding: 0 max(1.5rem, calc((100% - 72rem) / 2)); border-top: 0; border-bottom: 0px solid transparent; overflow-x: auto; scrollbar-width: none; }
+  :where(.d-app:not(.d-app-side):has(> .d-tabbar)) > .d-appbar { position: static; grid-row: 2; box-sizing: border-box; width: 100%; max-width: 760px; margin-inline: auto; min-height: 0; padding: 2rem 1rem 0; background: none; color: var(--d-text); border-bottom: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  :where(.d-app:not(.d-app-side):has(> .d-tabbar)) .d-appbar-title { font-size: var(--d-title-size); line-height: 1.15; white-space: normal; overflow: visible; }
+  :where(.d-app:not(.d-app-side):has(> .d-tabbar)) .d-appbar-title:where([lang]:lang(km)) { line-height: 1.6; }
+  :where(.d-app:not(.d-app-side):has(> .d-tabbar)) > .d-screen { grid-row: 3; }
+  :where(.d-app:not(.d-app-side):has(> .d-tabbar)) .d-tab { flex: none; flex-direction: row; gap: 0.5rem; min-height: 44px; padding: 0 1rem; font-size: 0.95rem; }
+  :where(.d-app:not(.d-app-side):has(> .d-tabbar)) .d-tab svg { width: 18px; height: 18px; }
+  :where(.d-app:not(.d-app-side):has(> .d-tabbar)) .d-tab:hover { background: color-mix(in srgb, var(--d-nav-text) 10%, transparent); }
+  :where(.d-app:not(.d-app-side):has(> .d-tabbar)) .d-tab[aria-current="page"], :where(.d-app:not(.d-app-side):has(> .d-tabbar)) .d-tab.is-active { background: var(--d-nav-on); color: var(--d-on-nav-on);  }
+  :where(.d-app:not(.d-app-side):has(> .d-tabbar)) .d-brand { margin-right: 1.25rem; font-size: 1.25rem; white-space: nowrap; }
+  /* The side bar's column painted down the whole page: the bar is sticky at the window's height, so on a longer
+     page its panel and border stopped under the first screen, with the page's color below (2026-11-11). */
+  .d-app:where(.d-app-side) { grid-template-columns: 248px minmax(0, 1fr); background: linear-gradient(to right, var(--d-nav) calc(248px - 0px), transparent calc(248px - 0px) 248px, transparent 248px); }
+  :where(.d-app.d-app-side) > :not(.d-tabbar) { grid-column: 2; }
+  /* Grouped at the top: an app's own .d-tabbar { justify-content: space-around } for the bottom bar spread
+     four tabs down a whole side bar (2026-11-10). */
+  :where(.d-app.d-app-side) .d-tabbar { position: sticky; top: 0; grid-column: 1; grid-row: 1 / -1; height: 100dvh; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 0.25rem; padding: 1rem 0.75rem; border-top: 0; background: none; }
+  :where(.d-app.d-app-side) .d-tab { flex-direction: row; justify-content: flex-start; gap: 0.75rem; min-height: 44px; padding: 0 0.875rem; border-radius: var(--d-radius); font-size: 0.95rem; }
+  :where(.d-app.d-app-side) .d-tab:hover { background: color-mix(in srgb, var(--d-nav-text) 10%, transparent); }
+  :where(.d-app.d-app-side) .d-tab[aria-current="page"], :where(.d-app.d-app-side) .d-tab.is-active { background: var(--d-nav-on); color: var(--d-on-nav-on); box-shadow: none; }
+  :where(.d-app.d-app-side) .d-brand { padding: 0.5rem 0.875rem 1.25rem; }
+  /* The app bar has the screen's title; the name is the bar's (beside the title it read "Serein Salon Book"). */
+  .d-appbar .d-brand { display: none; }
+  .d-screen { padding-bottom: 2.5rem; }
+  .d-only-wide { display: revert !important; }
+  .d-only-narrow { display: none !important; }
+}
+.d-group-title { margin: 0.5rem 0.25rem -0.25rem; font: 600 1rem/1.3 var(--d-font-body); color: var(--d-text); }
+.d-list { display: grid; margin: 0; padding: 0; list-style: none; overflow: hidden; }
+:is(.d-list, [data-slot="list"]) { background: var(--d-surface); border: var(--d-border); border-radius: var(--d-radius-lg); box-shadow: var(--d-shadow); }
+.d-list > * + * { border-top: var(--d-divider); }
+.d-row { box-sizing: border-box; display: flex; align-items: center; gap: 0.875rem; width: 100%; min-height: 60px; padding: 0.75rem 1rem; color: inherit; background: none; border: 0; font: inherit; text-align: left; text-decoration: none; }
+:is(a, button).d-row { cursor: pointer; }
+/* A tap answers at once; a hover is for a pointer (on a phone it stayed on the row after the tap). */
+@media (hover: hover) { :is(a, button).d-row:hover { background: var(--d-surface-2); } }
+:is(a, button).d-row:active { background: var(--d-surface-2); }
+.d-row-main { flex: 1; min-width: 0; display: grid; gap: 0.125rem; }
+.d-row-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.d-row-sub { font-size: 0.875rem; color: var(--d-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.d-row-end { flex-shrink: 0; display: grid; justify-items: end; gap: 0.25rem; text-align: right; font-variant-numeric: tabular-nums; }
+.d-avatar { flex-shrink: 0; width: 40px; height: 40px; display: grid; place-items: center; overflow: hidden; border-radius: 999px; background: var(--d-surface-2); color: var(--d-accent-ink); font-weight: 700; }
+.d-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.d-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 0.75rem; }
+.d-stat { display: grid; gap: 0.25rem; padding: 0.875rem 1rem; background: var(--d-surface); border: var(--d-border); border-radius: var(--d-radius-lg); box-shadow: var(--d-shadow); }
+.d-stat-value { font: var(--d-heading-weight) clamp(1.375rem, 1.1rem + 1.4vw, 1.75rem)/1.1 var(--d-font-display); overflow-wrap: anywhere; letter-spacing: var(--d-heading-tracking); font-variant-numeric: tabular-nums; }
+.d-appbar-title:where([lang]:lang(km)), .d-stat-value:where([lang]:lang(km)) { letter-spacing: 0; }
+/* A Khmer title's marks leave its one line: only the end of a long title is cut, not its top and bottom. */
+@supports (overflow: clip) { .d-appbar-title { overflow: clip visible; } }
+.d-stat-label { font-size: 0.8125rem; color: var(--d-muted); }
+.d-num { font-variant-numeric: tabular-nums; }
+.d-badge { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 24px; padding: 0 0.6rem; border-radius: var(--d-pill); background: var(--d-surface-2); color: var(--d-text); font: 600 0.75rem/1 var(--d-font-body); white-space: nowrap; }
+.d-badge.is-accent { background: var(--d-accent); color: var(--d-on-accent); }
+.d-badge.is-ok { background: color-mix(in srgb, var(--d-ok) 14%, var(--d-surface)); color: var(--d-ok); }
+.d-badge.is-warn { background: color-mix(in srgb, var(--d-warn) 14%, var(--d-surface)); color: var(--d-warn); }
+.d-badge.is-bad { background: color-mix(in srgb, var(--d-bad) 14%, var(--d-surface)); color: var(--d-bad); }
+.d-chips { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.25rem; scrollbar-width: none; }
+.d-chip { flex-shrink: 0; min-height: 40px; padding: 0 1rem; border: var(--d-divider); border-radius: var(--d-pill); background: var(--d-surface); color: var(--d-text); font: 500 0.875rem/1 var(--d-font-body); white-space: nowrap; cursor: pointer; }
+.d-chip[aria-pressed="true"], .d-chip.is-active { background: var(--d-accent); color: var(--d-on-accent); }
+.d-icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--d-text); cursor: pointer; }
+.d-icon-btn:hover { background: var(--d-surface-2); }
+.d-icon-btn svg { width: 22px; height: 22px; }
+.d-icon-btn.d-theme-toggle { min-height: 44px; padding: 0; font-size: 1rem; }
+.d-btn-block { width: 100%; }
+.d-fab { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: calc(var(--d-tabbar-h) + 1rem + env(safe-area-inset-bottom)); z-index: 25; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 56px; min-height: 56px; padding: 0 1.25rem; border: var(--d-border); border-radius: max(2px, calc(var(--d-radius) * 2)); background: var(--d-accent); color: var(--d-on-accent); box-shadow: var(--d-lift); font: 600 1rem/1 var(--d-font-body); cursor: pointer; }
+.d-fab svg { width: 22px; height: 22px; }
+@media (min-width: 900px) { .d-fab { right: 2rem; bottom: 2rem; } }
+dialog.d-sheet, .d-sheet { box-sizing: border-box; width: 100%; max-width: 560px; max-height: min(90dvh, 900px); margin: auto auto 0; padding: 0.5rem 1rem calc(1.25rem + env(safe-area-inset-bottom)); border: 0; border-radius: var(--d-radius-lg) var(--d-radius-lg) 0 0; background: var(--d-surface); color: var(--d-text); box-shadow: 0 -10px 40px rgb(0 0 0 / 0.2); overflow-y: auto; }
+.d-sheet::backdrop { background: rgb(0 0 0 / 0.45); }
+.d-sheet::before { content: ''; display: block; width: 40px; height: 4px; margin: 0.25rem auto 0.75rem; border-radius: 4px; background: color-mix(in srgb, var(--d-text) 22%, transparent); }
+@media (min-width: 900px) { dialog.d-sheet, .d-sheet { margin: auto; border-radius: var(--d-radius-lg); padding-bottom: 1.25rem; } .d-sheet::before { display: none; } }
+/* A form never stretches across a wide screen. */
+.d-form { display: grid; gap: 1rem; width: 100%; max-width: 34rem; }
+/* Times to pick, as chips (d-chip) in a grid, instead of a raw time input. */
+.d-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.25rem, 1fr)); gap: 0.5rem; }
+.d-slots > .d-chip { width: 100%; }
+.d-chip:disabled { opacity: 0.4; cursor: not-allowed; }
+.d-field { display: grid; gap: 0.375rem; }
+.d-label { font-size: 0.875rem; font-weight: 600; color: var(--d-text); }
+.d-input { box-sizing: border-box; width: 100%; min-height: 48px; padding: 0.625rem 0.875rem; border: 1px solid color-mix(in srgb, var(--d-text) 24%, transparent); border-radius: var(--d-radius); background: var(--d-surface); color: var(--d-text); font: 400 1rem/1.4 var(--d-font-body); }
+textarea.d-input { min-height: 104px; resize: vertical; }
+.d-input::placeholder { color: var(--d-muted); }
+.d-input:focus { outline: 2px solid var(--d-accent-ink); outline-offset: 1px; }
+.d-input[aria-invalid="true"] { border-color: var(--d-bad); }
+.d-hint { font-size: 0.8125rem; color: var(--d-muted); }
+.d-error { font-size: 0.8125rem; font-weight: 500; color: var(--d-bad); }
+.d-empty { display: grid; justify-items: center; gap: 0.75rem; padding: 2.5rem 1.25rem; text-align: center; color: var(--d-muted); }
+.d-empty-title { font-size: 1.0625rem; font-weight: 600; color: var(--d-text); }
+.d-empty svg { width: 40px; height: 40px; color: var(--d-accent-ink); }
+
+/* The feature block: one a screen (today's number, the next thing, a greeting), in the feature fill. */
+.d-spot { display: grid; gap: 0.5rem; padding: clamp(1.25rem, 4vw, 2rem); border: 0; border-radius: var(--d-radius-lg); background: var(--d-spot); color: var(--d-on-spot); box-shadow: var(--d-shadow); }
+.d-spot :is(h1, h2, h3, p, a, .d-muted, .d-eyebrow, .d-stat-label, [data-slot="card-description"], [class*="text-muted-foreground"]) { color: inherit; }
+.d-spot-value, .d-spot .d-display { font: var(--d-heading-weight) clamp(2.25rem, 1.6rem + 3.5vw, 3.75rem)/1 var(--d-font-display); letter-spacing: var(--d-heading-tracking); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+:is(.d-spot, .d-welcome-art) :is(.d-btn.d-btn-primary, [data-slot="button"]) { background: var(--d-on-spot); color: var(--d-spot-ink); border-color: transparent; }
+
+/* The full-stack template's shell, lists and cards in this look */
+[data-slot="app-shell"] > aside { background: var(--d-nav); color: var(--d-nav-text); border-right: 0px solid transparent; }
+[data-slot="app-shell"] > aside > div > div:first-child { font-size: 1.375rem; letter-spacing: var(--d-heading-tracking); font-weight: var(--d-heading-weight); }
+[data-slot="app-shell"] > aside > div > div:last-child { border-color: color-mix(in srgb, var(--d-nav-text) 16%, transparent); }
+[data-slot="app-shell"] > div > header { background: var(--d-nav); color: var(--d-nav-text); border-bottom: 0px solid transparent; }
+[data-slot="app-shell"] > nav > div { background: var(--d-nav); border: 0px solid transparent; box-shadow: var(--d-lift); }
+[data-slot="app-shell"] > :is(aside, nav) a, [data-slot="app-shell"] > div > header nav a { color: var(--d-nav-muted); border-radius: var(--d-pill); }
+[data-slot="app-shell"] > :is(aside, nav) a:hover, [data-slot="app-shell"] > div > header nav a:hover { background: color-mix(in srgb, var(--d-nav-text) 10%, transparent); color: var(--d-nav-text); }
+[data-slot="app-shell"] > :is(aside, nav) a[aria-current="page"] { background: var(--d-nav-on); color: var(--d-on-nav-on);  }
+/* AppShell's tabs on a wide screen: the places in the top bar, beside the name. */
+[data-slot="app-shell"] > div > header nav a[aria-current="page"] { background: var(--d-nav-on); color: var(--d-on-nav-on);  }
+[data-slot="app-shell"] > aside button, [data-slot="app-shell"] > div > header button { color: inherit; }
+[data-slot="app-shell"] > aside button:hover, [data-slot="app-shell"] > div > header button:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+/* SiteShell (a business's website on the full-stack template): its bars in the look; their colors already come from the --d-nav variables. */
+[data-slot="site-header"] { background: var(--d-nav); border-bottom: 0px solid transparent; }
+[data-slot="site-header"] nav a { border-radius: var(--d-pill); }
+[data-slot="site-footer"] { border-top: 0px solid transparent; }
+[data-slot="card"] { border: var(--d-border); border-radius: var(--d-radius-lg); box-shadow: var(--d-shadow); }
+[data-slot="card"].d-spot { border: 0; }
+
+/* Pages strangers see (the welcome, a public profile, a shared page): pages in the look, without the shell. */
+.d-public { min-height: 100dvh; background: var(--d-bg); color: var(--d-text); }
+.d-public :is(h1, .d-display) { font-size: clamp(2.25rem, 1.4rem + 4.5vw, 4.25rem); line-height: max(1.02, var(--d-heading-leading)); }
+.d-public h2, .d-public .d-title { font-size: clamp(1.5rem, 1.1rem + 2vw, 2.5rem); line-height: 1.12; }
+.d-public :is(h1, h2, .d-display, .d-title):where([lang]:lang(km)) { line-height: 1.7; }
+[data-slot="app-shell"]:has(.d-public) { display: block; }
+[data-slot="app-shell"]:has(.d-public) > :is(aside, nav), [data-slot="app-shell"]:has(.d-public) > div > header { display: none; }
+[data-slot="app-shell"]:has(.d-public) > div > main { padding: 0; }
+.d-app:has(.d-public) { display: block; background: var(--d-bg); }
+.d-app:has(.d-public) > :is(.d-appbar, .d-tabbar) { display: none; }
+.d-app:has(.d-public) .d-screen { max-width: none; padding: 0; }
+.d-welcome { min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+.d-welcome-art { position: relative; overflow: hidden; display: grid; align-content: space-between; gap: 2rem; min-height: 34dvh; padding: clamp(1.5rem, 5vw, 4rem); background: var(--d-spot); color: var(--d-on-spot); }
+.d-welcome-art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.d-welcome-mark { font: var(--d-heading-weight) clamp(3.5rem, 2rem + 11vw, 10rem)/0.92 var(--d-font-display); letter-spacing: var(--d-heading-tracking); overflow-wrap: anywhere; }
+.d-welcome-mark:where([lang]:lang(km)) { line-height: 1.5; letter-spacing: 0; }
+.d-welcome-body { display: grid; align-content: center; justify-items: start; gap: 1.25rem; padding: clamp(1.5rem, 6vw, 5rem); }
+.d-welcome-body > * { max-width: 36rem; }
+.d-welcome-body .d-btn { min-height: 52px; padding: 0 1.75rem; }
+.d-welcome-body .d-facts { width: 100%; margin-top: 1rem; }
+
+@media (min-width: 900px) {
+  .d-welcome { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: minmax(0, 1fr); }
+  
+}
+
+
+/* Its fonts (Google Fonts), kept in the file */
+/* latin-ext */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/figtree/v9/_Xms-HUzqDCFdgfMm4q9DbZs.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/figtree/v9/_Xms-HUzqDCFdgfMm4S9DQ.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Gloock';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/gloock/v8/Iurb6YFw84WUY4NJhRakNrc.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Gloock';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/gloock/v8/Iurb6YFw84WUY4NJhhakNrc.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Gloock';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/gloock/v8/Iurb6YFw84WUY4NJiBak.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Kalam';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/kalam/v18/YA9dr0Wd4kDdMthQOCfzsw.woff2) format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Kalam';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/kalam/v18/YA9dr0Wd4kDdMthfOCfzsw.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Kalam';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/kalam/v18/YA9dr0Wd4kDdMthROCc.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Kalam';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/kalam/v18/YA9Qr0Wd4kDdMtDqHTLNkiQ4tg.woff2) format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Kalam';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/kalam/v18/YA9Qr0Wd4kDdMtDqHTLCkiQ4tg.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Kalam';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/kalam/v18/YA9Qr0Wd4kDdMtDqHTLMkiQ.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* khmer */
+@font-face {
+  font-family: 'Kantumruy Pro';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/kantumruypro/v12/1q2AY5aECkp34vEBSPFOmJxwlEjBe72g.woff2) format('woff2');
+  unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC;
+}

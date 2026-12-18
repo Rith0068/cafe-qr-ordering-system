@@ -38,7 +38,16 @@ export default function OrdersPage() {
   const seen = useRef<Set<number> | null>(null);
   const busyRef = useRef<number | null>(null);
   const pointer = useRef<{ order: Order; pointerId: number; startX: number; startY: number; active: boolean } | null>(null);
+  const dragPoint = useRef<{ x: number; y: number } | null>(null);
+  const autoScroll = useRef<number | null>(null);
   const suppressClick = useRef(false);
+
+  const stopAutoScroll = useCallback(() => {
+    if (autoScroll.current != null) {
+      cancelAnimationFrame(autoScroll.current);
+      autoScroll.current = null;
+    }
+  }, []);
 
   const load = useCallback(async () => {
     try {
@@ -72,6 +81,8 @@ export default function OrdersPage() {
   // Never leave the grabbing cursor on the page if the board goes away mid-drag.
   useEffect(() => () => {
     pointer.current = null;
+    dragPoint.current = null;
+    if (autoScroll.current != null) cancelAnimationFrame(autoScroll.current);
     document.body.classList.remove('ad-is-dragging');
   }, []);
 
@@ -104,14 +115,48 @@ export default function OrdersPage() {
     }
   }, [clearFresh, load]);
 
-  // ---- drag a card by hand (mouse from anywhere on the card, touch from its grip) ----
+  // ---- drag a card by hand (mouse from anywhere on the card, touch/pen from its head or grip) ----
+  const startAutoScroll = (order: Order, pointerId: number) => {
+    if (autoScroll.current != null) return;
+    const step = () => {
+      autoScroll.current = null;
+      const p = pointer.current;
+      const pt = dragPoint.current;
+      if (!p || !p.active || p.pointerId !== pointerId || !pt) return;
+      const edge = 72;
+      let dy = 0;
+      let dx = 0;
+      if (pt.y < edge) dy = -Math.ceil((edge - pt.y) / 5);
+      else if (pt.y > window.innerHeight - edge) dy = Math.ceil((pt.y - (window.innerHeight - edge)) / 5);
+      const board = document.querySelector<HTMLElement>('.ad-board');
+      if (board && board.scrollWidth > board.clientWidth + 1) {
+        const r = board.getBoundingClientRect();
+        if (pt.x < r.left + 64) dx = -Math.ceil((r.left + 64 - pt.x) / 5);
+        else if (pt.x > r.right - 64) dx = Math.ceil((pt.x - (r.right - 64)) / 5);
+      }
+      if (dy) window.scrollBy(0, Math.max(-28, Math.min(28, dy)));
+      if (dx) {
+        const board = document.querySelector<HTMLElement>('.ad-board');
+        if (board) board.scrollLeft += Math.max(-28, Math.min(28, dx));
+      }
+      if (dy || dx) {
+        const over = dropTargetAt(pt.x, pt.y);
+        setDrag((cur) =>
+          cur && cur.order.id === order.id && cur.over === over ? cur : { order, x: pt.x, y: pt.y, over }
+        );
+      }
+      autoScroll.current = requestAnimationFrame(step);
+    };
+    autoScroll.current = requestAnimationFrame(step);
+  };
+
   const startPointer = (e: React.PointerEvent<HTMLElement>, o: Order) => {
     if (busyRef.current === o.id) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     const el = e.target as HTMLElement;
     if (el.closest('button, a, input, textarea, select')) return;
-    const fromHandle = !!el.closest('[data-drag-handle]');
-    if (e.pointerType !== 'mouse' && !fromHandle) return;
+    const fromTouchHead = !!el.closest('[data-drag-handle], [data-drag-zone]');
+    if (e.pointerType !== 'mouse' && !fromTouchHead) return;
     pointer.current = { order: o, pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, active: false };
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
@@ -127,8 +172,10 @@ export default function OrdersPage() {
       if (Math.hypot(e.clientX - p.startX, e.clientY - p.startY) < 7) return;
       p.active = true;
       document.body.classList.add('ad-is-dragging');
+      startAutoScroll(p.order, e.pointerId);
     }
     if (e.cancelable) e.preventDefault();
+    dragPoint.current = { x: e.clientX, y: e.clientY };
     const over = dropTargetAt(e.clientX, e.clientY);
     setDrag((cur) =>
       cur && cur.order.id === p.order.id && cur.x === e.clientX && cur.y === e.clientY && cur.over === over
@@ -141,6 +188,8 @@ export default function OrdersPage() {
     const p = pointer.current;
     if (!p || p.pointerId !== e.pointerId) return;
     pointer.current = null;
+    dragPoint.current = null;
+    stopAutoScroll();
     try {
       if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
     } catch {
@@ -159,6 +208,8 @@ export default function OrdersPage() {
     const p = pointer.current;
     if (!p || p.pointerId !== e.pointerId) return;
     pointer.current = null;
+    dragPoint.current = null;
+    stopAutoScroll();
     document.body.classList.remove('ad-is-dragging');
     setDrag(null);
   };
@@ -188,7 +239,7 @@ export default function OrdersPage() {
       <div className="ad-head">
         <div>
           <h1>Live orders</h1>
-          <p>Drag a card into a column, or click a card then a column, to move it by hand. Updates every 5 seconds.</p>
+          <p>Drag a card into a column, or click a card then a column, to move it by hand. On a phone, drag from the card&apos;s top edge. Updates every 5 seconds.</p>
         </div>
         <button type="button" className="cf-btn cf-btn-soft" onClick={load}><RefreshCw size={16} aria-hidden />Refresh</button>
       </div>
@@ -245,7 +296,7 @@ export default function OrdersPage() {
                       onClick={(e) => cardClick(e, o)}
                     >
                       <div className="ad-order-top">
-                        <div className="ad-order-title">
+                        <div className="ad-order-title" data-drag-zone>
                           <span className="ad-drag-handle" data-drag-handle title="Drag to move">
                             <GripVertical size={16} aria-hidden />
                           </span>

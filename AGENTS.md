@@ -6,6 +6,7 @@ Notes on this app for whoever changes it next (Ask AI on KOOMPI Cloud, Claude, C
 Nothing in progress.
 
 ## Recent work
+- Admin live orders can be moved by hand: drag a card into a column or onto the Completed/Reject dock, or click a card then a column / "Move here". Finished orders stay finished; `PATCH /api/admin/orders/[id]` accepts any move for an active order.
 - Added category types (Drinks, Food, Desserts, Snacks, Other) to admin category management and the category APIs. Types are saved in the database; existing sample categories are classified automatically and custom categories default to Other.
 - Improved responsive behavior across customer and admin pages for phones, tablets and desktop with shared overflow protection, flexible admin layouts, horizontally scrollable tables, adaptive modals and small-screen spacing. Code check and desktop/dark/phone preview passed; deployed as the latest version.
 

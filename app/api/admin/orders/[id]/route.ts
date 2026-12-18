@@ -5,6 +5,7 @@ export const runtime = 'nodejs';
 
 // PATCH { status }: move an order by hand to any status (drag it to a column, click a column, or finish it).
 // Finished orders (completed or rejected) stay finished.
+
 export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const admin = await requireAdmin(request);
   if (admin instanceof NextResponse) return admin;
